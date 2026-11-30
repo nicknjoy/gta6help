@@ -201,7 +201,8 @@ window.CHAPTERS = [
       steps: ["Follow Nate into the gym", "Use the exercise bike", "Leave the gym and meet Jason", "Go to the planning room and use the intercom"] },
     { n: 68, name: "Watch It", who: "J", yt: "iccvzAiAI2o", tips: "Jason only. Meet Dre'Quan and help him get ready for an important meeting. It comes after Photo/Shoot and leads into the Dimez launch party (Headliners), so finish it to keep that storyline moving." },
     { n: 69, name: "Cash Injections", who: "L", yt: "Qogv71X4V_M", heist: true, tips: "Lucia only, part of the VCIA Takedown build-up. Lucia hangs out with Nate from Kordell's crew and helps out one of his associates. Call Nate first if the mission doesn't show up; it unlocks after Amateur Hour." },
-    { n: 70, name: "Amateur Hour", who: "L", yt: "5pINGt5Y38A", heist: true, tips: "VCIA setup, Lucia only. Workout." },
+    { n: 70, name: "Amateur Hour", who: "L", yt: "5pINGt5Y38A", heist: true, tips: "Lucia only, part of the VCIA Takedown build-up. Lucia works out at the gym to get close to Kordell's crew. Change into your gym outfit at the marked locker, then wait for the next person to show up and follow the prompts. Afterwards, call Nate to unlock Cash Injections.",
+      steps: ["Go to the gym as Lucia", "Change outfit at the locker", "Wait for the contact and follow the prompts", "Call Nate afterwards"] },
     { n: 71, name: "Dirty Work", who: "JL", yt: "TEWpcGMKCcE", heist: true, tips: "VCIA setup. Deal with Raina." },
     { n: 72, name: "Too Much Baggage", who: "J", yt: "jIZjtT_fn3o", heist: true, tips: "Jason only, a VCIA Takedown setup. Jason scopes out the airport and does some baggage handling to learn how things move behind the scenes. Take it slow and follow the work prompts rather than rushing." },
     { n: 73, name: "Adventures in Babysitting", who: "J", yt: "whYd0XVOKZ0", tips: "Jason only. Jason works nightclub security for telenovela star Andrés de León again, after Party Hard. Stay close to Andrés and follow the prompts as the night goes on." },
@@ -225,10 +226,12 @@ window.CHAPTERS = [
   { id: 5, name: "Top of the World, Ma", missions: [
     { n: 85, name: "Bird in the Hand", who: "JL", yt: "C5Evkc3cIrQ", tips: "Opens the final chapter. No optional missions are listed for Chapter 5, so finish side content before or after the story." },
     { n: 86, name: "Taking Liberties", who: "", yt: "Qa9Vu479imc", tips: "" },
-    { n: 87, name: "VC Baby", who: "", tips: "Talk to Mattia." },
-    { n: 88, name: "Doggie Bag", who: "", tips: "Meet Vinny." },
-    { n: 89, name: "Operation Savage Glory", who: "", tips: "Followed by 'Honest Abe' (negotiate a deal) and 'Unfinished Business'." },
-    { n: 90, name: "Protective Custody", who: "JL", tips: "Meet with Abe. Just before this you must pay Abe's fee again, so have cash ready." },
+    { n: 87, name: "VC Baby", who: "", yt: "bVukiJXNhXc", tips: "Talk to Mattia." },
+    { n: 88, name: "Doggie Bag", who: "", yt: "oa9CI5miCg8", tips: "Meet Vinny." },
+    { n: 89, name: "Operation Savage Glory", who: "", yt: "x7Calh9fsrs", tips: "A big Chapter 5 job. Follow Rocco and plant the explosives where the markers show, then head into the target site. Expect a long mission with a lot of shooting, so stock up on ammo and armour before you start.",
+      steps: ["Follow Rocco", "Plant the explosives", "Enter the target site and follow the objectives"] },
+    { n: 90, name: "Protective Custody", who: "JL", yt: "mmJySPSmKIE", tips: "A long Chapter 5 mission with several parts. Go to the penthouse and sink the 8-ball in the pool game, then head to the drop location and sit on the bench. Go back to Dardan, then to the cell. When the ambush starts, fight your way out and drive to the precinct to finish.",
+      steps: ["Go to the penthouse", "Sink the 8-ball", "Go to the drop location and sit on the bench", "Return to Dardan", "Go to the cell", "Escape the ambush", "Go to the precinct"] },
     { n: 91, name: "The End of the Road", who: "", spoiler: true, tips: "Final mission. Finishing the story unlocks the first cheats and the 100% checklist." }
   ]}
 ];
