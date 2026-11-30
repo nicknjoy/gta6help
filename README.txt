@@ -35,3 +35,7 @@ PUTTING IT ONLINE (free)
 BUYING gta6help.in
   .in domains are sold by Indian registrars (e.g. GoDaddy India, BigRock,
   Hostinger, Namecheap). Usually a few hundred rupees for the first year.
+
+Mission pages: missions/<slug>.html are generated. After editing assets/missions-data.js run:
+  python3 tools/build_missions.py
+(pages with very little guide text are marked noindex until they are filled in)

@@ -136,3 +136,14 @@ footer.site a{color:var(--muted)}
 .yt-frame{aspect-ratio:16/9}.yt-frame iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:640px){.mission .thumb{width:80px}}
 .mission > .no{display:none}
+
+/* single mission pages */
+.mission-page .mp-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:26px;align-items:start}
+.mission-page .media{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.mp-done{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.9rem;color:var(--muted,#b9b0c9)}
+table.facts{width:100%;border-collapse:collapse}table.facts th{text-align:left;color:var(--muted,#b9b0c9);font-weight:600;padding:6px 10px 6px 0;white-space:nowrap;vertical-align:top}table.facts td{padding:6px 0}
+.mission-page article h2{margin-top:1.4em}
+.mp-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}
+ul.cols2{columns:2;column-gap:28px;padding-left:18px}ul.cols2 li{break-inside:avoid;margin:3px 0}
+details.more,details.spoiler-box{margin:12px 0}details.more summary,details.spoiler-box summary{cursor:pointer;font-weight:700}
+@media(max-width:760px){.mission-page .mp-grid{grid-template-columns:1fr}ul.cols2{columns:1}}

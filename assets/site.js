@@ -15,20 +15,20 @@ window.SITE = {
 (function () {
   var page = document.body.getAttribute("data-page") || "";
   var links = [
-    ["index.html", "Home", "home"],
-    ["missions.html", "Missions", "missions"],
-    ["side-missions.html", "Side Missions", "side"],
-    ["guides.html", "Guides & Tips", "guides"],
-    ["completion.html", "100%", "completion"],
-    ["cheats.html", "Cheats", "cheats"],
-    ["game-info.html", "Game Info & FAQ", "info"]
+    ["/index.html", "Home", "home"],
+    ["/missions.html", "Missions", "missions"],
+    ["/side-missions.html", "Side Missions", "side"],
+    ["/guides.html", "Guides & Tips", "guides"],
+    ["/completion.html", "100%", "completion"],
+    ["/cheats.html", "Cheats", "cheats"],
+    ["/game-info.html", "Game Info & FAQ", "info"]
   ];
 
   // Header
   var h = document.createElement("header");
   h.className = "site";
   h.innerHTML =
-    '<div class="wrap"><a class="logo" href="index.html">GTA6<b>HELP</b><small>.in</small></a>' +
+    '<div class="wrap"><a class="logo" href="/index.html">GTA6<b>HELP</b><small>.in</small></a>' +
     '<button class="menu-btn" aria-label="Menu">☰</button><nav class="main">' +
     links.map(function (l) {
       return '<a href="' + l[0] + '"' + (l[2] === page ? ' class="on"' : "") + ">" + l[1] + "</a>";
@@ -40,11 +40,11 @@ window.SITE = {
   var f = document.createElement("footer");
   f.className = "site";
   f.innerHTML =
-    '<div class="wrap cols"><div style="max-width:560px"><a class="logo" href="index.html">GTA6<b>HELP</b><small>.in</small></a>' +
+    '<div class="wrap cols"><div style="max-width:560px"><a class="logo" href="/index.html">GTA6<b>HELP</b><small>.in</small></a>' +
     "<p>Unofficial fan-made help guide. GTA6Help.in is not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two Interactive. " +
-    "Grand Theft Auto, GTA and related marks belong to Take-Two Interactive. Screenshots, where shown, are captured by our own players.</p></div>" +
+    "Grand Theft Auto, GTA and related marks belong to Take-Two Interactive. Mission thumbnails are our own artwork; walkthrough videos are embedded from YouTube and belong to their creators.</p></div>" +
     "<div>" + links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("<br>") + "</div>" +
-    '<div><a href="about.html">About us</a><br><a href="contact.html">Contact</a><br><a href="privacy.html">Privacy Policy</a></div></div>' +
+    '<div><a href="/about.html">About us</a><br><a href="/contact.html">Contact</a><br><a href="/privacy.html">Privacy Policy</a></div></div>' +
     '<div class="wrap" style="margin-top:18px">Info last checked: 30 Nov 2026. Details may change with game updates.</div>';
   document.body.appendChild(f);
 
@@ -77,19 +77,13 @@ window.SITE = {
     });
   }
 
-  // ---------------- Missions page ----------------
-  var root = document.getElementById("missions");
-  if (!root || !window.CHAPTERS) return;
-
-  var KEY = "gta6help-done";
-  var done = {};
-  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
-
+  // ---------------- Shared mission helpers ----------------
   var WHO = { J: "Jason", L: "Lucia", JL: "Jason & Lucia" };
   var filter = "all", query = "", total = 0;
+  if (!window.CHAPTERS) return;
   window.CHAPTERS.forEach(function (c) { total += c.missions.length; });
 
+  function slug(m) { return m.spoiler ? "mission-" + m.n : m.name.toLowerCase().replace(/&/g, "and").replace(/['’!?.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   /* ---------- original mission thumbnails (inline SVG, no image files) ---------- */
@@ -153,6 +147,33 @@ window.SITE = {
       '<span class="yt-play">▶</span><span class="yt-cap">Walkthrough video · YouTube</span></div>';
   }
 
+
+  // ---------------- Single mission page ----------------
+  var mp = document.getElementById("mp-media");
+  if (mp && window.CHAPTERS) {
+    var mn = +mp.getAttribute("data-n");
+    window.CHAPTERS.forEach(function (c) { c.missions.forEach(function (m) {
+      if (m.n === mn) mp.innerHTML = m.yt && !m.spoiler ? videoFacade(m) : thumbSVG(m, c.id, true);
+    }); });
+    mp.addEventListener("click", function (e) {
+      var fac = e.target.closest(".yt-facade");
+      if (fac) fac.outerHTML = '<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + fac.getAttribute("data-yt") + '?autoplay=1&rel=0" title="Walkthrough video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+    });
+    var mk = "gta6help-done", md = {};
+    try { md = JSON.parse(localStorage.getItem(mk) || "{}"); } catch (e) {}
+    var cb = document.getElementById("mp-done");
+    if (cb) { cb.checked = !!md[mn]; cb.onchange = function () { md[mn] = cb.checked; try { localStorage.setItem(mk, JSON.stringify(md)); } catch (e) {} }; }
+  }
+
+  // ---------------- Missions page ----------------
+  var root = document.getElementById("missions");
+  if (!root || !window.CHAPTERS) return;
+
+  var KEY = "gta6help-done";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+
   function render() {
     var html = "";
     window.CHAPTERS.forEach(function (c) {
@@ -184,6 +205,7 @@ window.SITE = {
           '<p class="muted">Chapter ' + c.id + ": " + esc(c.name) + " · Play as: " + (WHO[m.who] || "to be confirmed") + "</p>" +
           (m.steps ? '<ol class="steps">' + m.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" : "") +
           (m.tips ? "<p>" + esc(m.tips) + "</p>" : '<p class="muted">Full walkthrough coming soon.</p>') +
+          '<a class="btn" href="/missions/' + slug(m) + '.html">Read the full guide →</a> ' +
           '<a class="btn yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' +
           encodeURIComponent("GTA 6 " + m.name + " mission walkthrough") + '">▶ Watch walkthrough on YouTube</a>' +
           '<p class="muted" style="font-size:.85rem">Tip: missions can’t be replayed in GTA 6. Make a manual save before you start.</p></div></div></div>';
