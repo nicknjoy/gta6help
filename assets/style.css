@@ -147,3 +147,5 @@ table.facts{width:100%;border-collapse:collapse}table.facts th{text-align:left;c
 ul.cols2{columns:2;column-gap:28px;padding-left:18px}ul.cols2 li{break-inside:avoid;margin:3px 0}
 details.more,details.spoiler-box{margin:12px 0}details.more summary,details.spoiler-box summary{cursor:pointer;font-weight:700}
 @media(max-width:760px){.mission-page .mp-grid{grid-template-columns:1fr}ul.cols2{columns:1}}
+
+.checklist{display:grid;gap:10px}.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--card,#151020);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}.checklist input{margin-top:4px;flex:none}
