@@ -151,3 +151,6 @@ details.more,details.spoiler-box{margin:12px 0}details.more summary,details.spoi
 .checklist{display:grid;gap:10px}.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--card,#151020);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}.checklist input{margin-top:4px;flex:none}
 
 .calc label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:8px 0;max-width:420px}.calc input{width:160px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0d0a14;color:inherit}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:700;background:#2a2238;color:#cfc6de;white-space:nowrap}.pill.ok{background:#12372f;color:#2de0c8}.pill.warn{background:#3a2f12;color:#ffd23d}
+.sf-table td{vertical-align:top}
